@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toko Ilham | Demo Prototype Marketplace</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            --accent-gradient: linear-gradient(135deg, #ff007a 0%, #7928ca 100%);
+            --dark-slate: #090d16;
+            --navbar-bg: rgba(9, 13, 22, 0.9);
+            --light-bg: #f4f7fe;
+            --card-border-radius: 20px;
+            --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            --primary-color: #2563eb;
+            --primary-hover: #1d4ed8;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: #334155;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* SPA Pages switcher Setup */
+        .spa-page {
+            display: none;
+        }
+        .spa-page.active-page {
+            display: block;
+        }
+
+        /* Navbar Premium Glassmorphism */
+        .navbar {
+            background: var(--navbar-bg) !important;
+            padding: 16px 0;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .navbar-brand {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            background: linear-gradient(45deg, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            cursor: pointer;
+        }
+
+        /* Hero Banner */
+        .hero-carousel {
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(15, 23, 42, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+        }
+
+        .carousel-item {
+            height: 420px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .carousel-overlay {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(90deg, rgba(9,13,22,0.9) 25%, rgba(9,13,22,0.4) 70%, rgba(9,13,22,0) 100%);
+            display: flex;
+            align-items: center;
+            padding-left: 80px;
+            color: white;
+        }
+
+        /* Search Section */
+        .search-section {
+            background: white;
+            border-radius: 24px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(37, 99, 235, 0.03);
+            border: 1px solid #eef2f6;
+        }
+
+        .form-control, .form-select {
+            border-radius: 14px;
+            border: 1px solid #e2e8f0;
+            padding: 14px 18px;
+            font-size: 14px;
+            font-weight: 500;
+            background-color: #f8fafc;
+            transition: var(--transition-smooth);
+        }
+
+        .form-control:focus, .form-select:focus {
+            background-color: white;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+        }
+
+        /* Kategori Scroll */
+        .kategori-scroll {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            white-space: nowrap;
+            padding: 5px 2px 12px 2px;
+        }
+        .kategori-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .kategori-btn {
+            border-radius: 30px;
+            padding: 10px 24px;
+            font-weight: 600;
+            font-size: 13px;
+            border: 1px solid #e2e8f0;
+            background: white;
+            color: #64748b;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.01);
+            transition: var(--transition-smooth);
+            text-decoration: none;
+        }
+
+        .kategori-btn:hover, .kategori-btn.active {
+            background: var(--primary-gradient);
+            color: white;
+            border-color: transparent;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.2);
+        }
+
+        /* Card Produk Premium */
+        .card-produk {
+            transition: var(--transition-smooth);
+            border: 1px solid rgba(226, 232, 240, 0.6);
+            border-radius: var(--card-border-radius);
+            overflow: hidden;
+            background: white;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .card-produk:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 22px 40px rgba(9, 13, 22, 0.08);
+            border-color: rgba(37, 99, 235, 0.2);
+        }
+
+        .gambar-container {
+            overflow: hidden;
+            position: relative;
+            background-color: #f8fafc;
+            border-radius: var(--card-border-radius) var(--card-border-radius) 0 0;
+        }
+
+        .gambar-produk {
+            height: 240px;
+            object-fit: cover;
+            width: 100%;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .card-produk:hover .gambar-produk {
+            transform: scale(1.08);
+        }
+
+        .badge-promo {
+            position: absolute;
+            top: 14px; left: 14px;
+            background: var(--accent-gradient);
+            color: white;
+            padding: 6px 14px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            border-radius: 10px;
+            z-index: 2;
+            box-shadow: 0 4px 12px rgba(255, 0, 122, 0.25);
+        }
+
+        .card-body {
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .kategori-badge {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #2563eb;
+            background: #eff6ff;
+            padding: 5px 12px;
+            border-radius: 8px;
+            width: fit-content;
+            font-weight: 700;
+        }
+
+        .nama-produk {
+            font-size: 15px;
+            font-weight: 600;
+            color: #1e293b;
+            line-height: 1.5;
+            margin-top: 10px;
+            margin-bottom: 6px;
+            min-height: 45px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            transition: color 0.2s ease;
+        }
+
+        .card-produk:hover .nama-produk {
+            color: #2563eb;
+        }
+
+        .harga {
+            color: #0f172a;
+            font-weight: 800;
+            font-size: 21px;
+            letter-spacing: -0.5px;
+            margin: 4px 0;
+        }
+
+        .rating-box {
+            font-size: 12px;
+            color: #64748b;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .stok-info {
+            font-size: 12px;
+            color: #64748b;
+            margin-top: 10px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Buttons Styling */
+        .btn {
+            border-radius: 14px;
+            font-weight: 700;
+            font-size: 13px;
+            padding: 12px 24px;
+            transition: var(--transition-smooth);
+        }
+
+        .btn-primary {
+            background: var(--primary-gradient);
+            border: none;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(37, 99, 235, 0.35);
+        }
+
+        .btn-outline-primary {
+            border: 1.5px solid #e2e8f0;
+            color: #475569;
+            background: #fff;
+        }
+
+        .card-produk:hover .btn-outline-primary {
+            border-color: #2563eb;
+            color: #2563eb;
+        }
+
+        .btn-outline-primary:hover {
+            background: var(--primary-gradient) !important;
+            color: white !important;
+            border-color: transparent !important;
+        }
+
+        /* USP Boxes */
+        .usp-box {
+            background: white;
+            border-radius: 24px;
+            padding: 32px 24px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.01);
+            border: 1px solid #eef2f6;
+            transition: var(--transition-smooth);
+        }
+
+        .usp-box:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.03);
+        }
+
+        .usp-icon-wrapper {
+            width: 64px; height: 64px;
+            background: #f0f6ff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px auto;
+        }
+
+        .usp-icon {
+            font-size: 26px;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Admin Dashboard & Tables specific */
+        .main-card {
+            border: none;
+            border-radius: 24px;
+            background: white;
+            box-shadow: 0 10px 30px rgba(9, 13, 22, 0.03);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            overflow: hidden;
+        }
+
+        .table th {
+            background-color: #f8fafc !important;
+            color: #475569;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 11px;
+            letter-spacing: 0.8px;
+            padding: 18px 16px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .table td {
+            padding: 18px 16px;
+            color: #334155;
+            font-size: 14px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .card-stat {
+            border: 1px solid #f1f5f9;
+            border-radius: 16px;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            background: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-stat::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+        }
+        .stat-produk::before { background: var(--primary-color); }
+        .stat-user::before { background: #10b981; }
+        .stat-kategori::before { background: #f59e0b; }
+        .stat-keranjang::before { background: #ef4444; }
+
+        .stat-icon {
+            position: absolute; right: 20px; bottom: 10px; font-size: 55px; opacity: 0.12; color: #000;
+        }
+
+        .badge-status {
+            padding: 6px 12px; border-radius: 30px; font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; gap: 4px; text-transform: capitalize;
+        }
+        .status-pending { background-color: #fffbeb; color: #d97706; }
+        .status-diproses { background-color: #eff6ff; color: #2563eb; }
+        .status-dikirim { background-color: #ecfeff; color: #0891b2; }
+        .status-selesai { background-color: #f0fdf4; color: #16a34a; }
+
+        .order-id { font-family: monospace; font-weight: 700; color: #475569; }
+        .harga-style { font-weight: 700; color: #1e293b; }
+        .badge-kategori { font-size: 12px; color: var(--primary-color); background: rgba(37, 99, 235, 0.08); padding: 5px 12px; border-radius: 6px; font-weight: 600; }
+
+        /* Detail Produk Specifics */
+        .image-showcase { background-color: #f8fafc; border-radius: 20px; padding: 20px; display: flex; align-items: center; justify-content: center; border: 1px solid #e2e8f0; }
+        .product-img { max-height: 450px; object-fit: contain; width: 100%; border-radius: 12px; }
+        .review-card { background: #f8fafc; border-radius: 16px; padding: 20px; border: 1px solid #e2e8f0; }
+        .reviewer-avatar { width: 40px; height: 40px; background: #e2e8f0; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #475569; }
+
+        /* Upload Area */
+        .upload-zone { border: 2px dashed #cbd5e1; padding: 30px 20px; border-radius: 16px; background: #f8fafc; text-align: center; transition: var(--transition-smooth); }
+        .upload-zone:hover { border-color: #3b82f6; background: #f0f6ff; }
+
+        /* Footer Modern Slate */
+        footer {
+            background: var(--dark-slate);
+            color: #64748b;
+            font-size: 14px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+        footer h5 { color: white; font-weight: 700; font-size: 16px; }
+        footer a { color: #94a3b8; text-decoration: none; transition: color 0.2s ease; }
+        footer a:hover { color: #38bdf8; }
+        .social-icon { width: 38px; height: 38px; background: rgba(255,255,255,0.03); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #94a3b8; transition: var(--transition-smooth); }
+        .social-icon:hover { background: var(--primary-gradient); color: white; transform: translateY(-3px); }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-dark sticky-top navbar-expand-lg">
+    <div class="container">
+        <a class="navbar-brand fw-bold" onclick="showPage('marketplace')">
+            <i class="bi bi-lightning-charge-fill me-1 text-warning"></i>TOKO ILHAM
+        </a>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+            <div class="d-flex flex-wrap align-items-center gap-2 mt-3 mt-lg-0">
+                <button onclick="showPage('marketplace')" class="btn btn-outline-light border-0"><i class="bi bi-shop"></i> Belanja</button>
+                <button onclick="showPage('keranjang')" class="btn btn-outline-light border-secondary position-relative px-3">
+                    <i class="bi bi-cart3 me-1"></i> Keranjang <span class="badge bg-danger rounded-pill">2</span>
+                </button>
+                <button onclick="showPage('riwayat-pesanan')" class="btn btn-info text-white shadow-sm">
+                    <i class="bi bi-box-seam me-1"></i> Pesanan Saya
+                </button>
+                <button onclick="showPage('admin-dashboard')" class="btn btn-warning text-dark shadow-sm">
+                    <i class="bi bi-speedometer2 me-1"></i> Admin Dashboard
+                </button>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<div id="page-marketplace" class="spa-page active-page">
+    <div class="container mt-4">
+        <div id="heroBanner" class="carousel slide hero-carousel" data-bs-ride="carousel" data-bs-interval="4000">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#heroBanner" data-bs-slide-to="0" class="active"></button>
+                <button type="button" data-bs-target="#heroBanner" data-bs-slide-to="1"></button>
+                <button type="button" data-bs-target="#heroBanner" data-bs-slide-to="2"></button>
+            </div>
+            <div class="carousel-inner">
+                <div class="carousel-item active" style="background-image: url('https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?q=80&w=1200');">
+                    <div class="carousel-overlay">
+                        <div class="col-lg-6">
+                            <span class="badge bg-danger mb-3 px-3 py-2 text-uppercase fw-bold shadow-sm">Mega Sale 5.5</span>
+                            <h1 class="display-4 fw-extrabold text-white m-0" style="font-weight:800;">Diskon Gila <br>Hingga 70%</h1>
+                            <p class="text-white-50 mt-3 mb-4 fs-5">Dapatkan produk impianmu dengan harga termurah se-Indonesia + Gratis Ongkir instan!</p>
+                            <a href="#produk-section" class="btn btn-primary btn-lg px-4 py-3">Belanja Sekarang <i class="bi bi-arrow-right ms-1"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-item" style="background-image: url('https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=1200');">
+                    <div class="carousel-overlay">
+                        <div class="col-lg-6">
+                            <span class="badge bg-warning text-dark mb-3 px-3 py-2 text-uppercase fw-bold shadow-sm">New Arrival</span>
+                            <h1 class="display-4 text-white m-0" style="font-weight:800;">Koleksi Tren<br>Terbaru 2026</h1>
+                            <p class="text-white-50 mt-3 mb-4 fs-5">Tampil percaya diri dan eksklusif setiap hari dengan produk rilis teranyar dunia fashion.</p>
+                            <a href="#produk-section" class="btn btn-primary btn-lg px-4 py-3">Lihat Koleksi</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-item" style="background-image: url('https://images.unsplash.com/photo-1472851294608-062f824d288b?q=80&w=1200');">
+                    <div class="carousel-overlay">
+                        <div class="col-lg-6">
+                            <span class="badge bg-success mb-3 px-3 py-2 text-uppercase fw-bold shadow-sm">Garansi 100%</span>
+                            <h1 class="display-4 text-white m-0" style="font-weight:800;">Produk Original &amp;<br>Bergaransi Resmi</h1>
+                            <p class="text-white-50 mt-3 mb-4 fs-5">Jaminan uang kembali penuh tanpa potongan jika barang terbukti tiruan atau rusak.</p>
+                            <a href="#produk-section" class="btn btn-primary btn-lg px-4 py-3">Cari Produk</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row my-5" id="produk-section">
+            <div class="col-lg-12">
+                <div class="search-section">
+                    <form onsubmit="event.preventDefault();">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <div class="input-group">
+                                    <span class="input-group-text bg-transparent border-end-0 text-muted ps-3"><i class="bi bi-search"></i></span>
+                                    <input type="text" class="form-control border-start-0 ps-1" placeholder="Cari produkmu hari ini...">
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <select class="form-select">
+                                    <option value="">Urutkan Berdasarkan</option>
+                                    <option value="tertinggi">⭐ Rating Tertinggi</option>
+                                    <option value="terendah">⭐ Rating Terendah</option>
+                                </select>
+                            </div>
+                            <div class="col-md-2">
+                                <button class="btn btn-primary w-100 h-100 py-2">Terapkan</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="mb-5">
+            <h6 class="text-dark fw-bold text-uppercase mb-3 px-1" style="letter-spacing: 1.5px; font-size:12px;">Jelajahi Kategori</h6>
+            <div class="kategori-scroll">
+                <a class="kategori-btn active" href="#">Semua Produk</a>
+                <a class="kategori-btn" href="#">Gadget &amp; Elektronik</a>
+                <a class="kategori-btn" href="#">Pakaian Pria</a>
+                <a class="kategori-btn" href="#">Fashion Wanita</a>
+                <a class="kategori-btn" href="#">Sepatu &amp; Olahraga</a>
+                <a class="kategori-btn" href="#">Aksesoris Keren</a>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h4 class="fw-bold text-dark m-0"><i class="bi bi-stars text-warning me-2"></i>Produk Rekomendasi Terpopuler</h4>
+        </div>
+
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+            <div class="col">
+                <div class="card card-produk">
+                    <div class="gambar-container">
+                        <span class="badge-promo">SPECIAL DEAL</span>
+                        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=500" class="gambar-produk" alt="Product Name">
+                    </div>
+                    <div class="card-body">
+                        <span class="kategori-badge">Sepatu &amp; Olahraga</span>
+                        <h5 class="nama-produk">Nike Air Max Speedster Pro Active Crimson Edition</h5>
+                        <h4 class="harga">Rp 1,850,000</h4>
+                        <div class="d-flex align-items-center justify-content-between mt-1">
+                            <div class="rating-box">
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <span class="fw-bold text-dark">4.9</span>
+                                <span class="text-muted" style="font-size:11px;">(1.2rb+ Terjual)</span>
+                            </div>
+                        </div>
+                        <div class="stok-info">
+                            <i class="bi bi-layers-half text-muted"></i>
+                            <span>Sisa Stok: <strong class="text-dark">14</strong> pcs</span>
+                        </div>
+                        <div class="d-grid mt-auto">
+                            <button onclick="showPage('detail-produk')" class="btn btn-outline-primary py-2.5">
+                                <i class="bi bi-cart-plus me-1"></i> Detail &amp; Beli
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col">
+                <div class="card card-produk">
+                    <div class="gambar-container">
+                        <span class="badge-promo">LIMITED SALE</span>
+                        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=500" class="gambar-produk" alt="Product Name">
+                    </div>
+                    <div class="card-body">
+                        <span class="kategori-badge">Gadget &amp; Elektronik</span>
+                        <h5 class="nama-produk">Sony WH-1000XM4 Noise Canceling Wireless Headphone</h5>
+                        <h4 class="harga">Rp 3,499,000</h4>
+                        <div class="d-flex align-items-center justify-content-between mt-1">
+                            <div class="rating-box">
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <span class="fw-bold text-dark">4.8</span>
+                                <span class="text-muted" style="font-size:11px;">(940+ Terjual)</span>
+                            </div>
+                        </div>
+                        <div class="stok-info">
+                            <i class="bi bi-layers-half text-muted"></i>
+                            <span>Sisa Stok: <strong class="text-dark">4</strong> pcs</span>
+                        </div>
+                        <div class="d-grid mt-auto">
+                            <button onclick="showPage('detail-produk')" class="btn btn-outline-primary py-2.5">
+                                <i class="bi bi-cart-plus me-1"></i> Detail &amp; Beli
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col">
+                <div class="card card-produk">
+                    <div class="gambar-container">
+                        <span class="badge-promo">BEST SELLER</span>
+                        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=500" class="gambar-produk" alt="Product Name">
+                    </div>
+                    <div class="card-body">
+                        <span class="kategori-badge">Aksesoris Keren</span>
+                        <h5 class="nama-produk">Minimalist Matte White Watch Minimalist Series v2</h5>
+                        <h4 class="harga">Rp 750,000</h4>
+                        <div class="d-flex align-items-center justify-content-between mt-1">
+                            <div class="rating-box">
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <span class="fw-bold text-dark">4.7</span>
+                                <span class="text-muted" style="font-size:11px;">(3.4rb+ Terjual)</span>
+                            </div>
+                        </div>
+                        <div class="stok-info">
+                            <i class="bi bi-layers-half text-muted"></i>
+                            <span>Sisa Stok: <strong class="text-dark">42</strong> pcs</span>
+                        </div>
+                        <div class="d-grid mt-auto">
+                            <button onclick="showPage('detail-produk')" class="btn btn-outline-primary py-2.5">
+                                <i class="bi bi-cart-plus me-1"></i> Detail &amp; Beli
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col">
+                <div class="card card-produk">
+                    <div class="gambar-container">
+                        <span class="badge-promo">NEW RELEASE</span>
+                        <img src="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?q=80&w=500" class="gambar-produk" alt="Product Name">
+                    </div>
+                    <div class="card-body">
+                        <span class="kategori-badge">Pakaian Pria</span>
+                        <h5 class="nama-produk">Premium Obsidian Black Slim Fit Cotton T-Shirt</h5>
+                        <h4 class="harga">Rp 225,000</h4>
+                        <div class="d-flex align-items-center justify-content-between mt-1">
+                            <div class="rating-box">
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <span class="fw-bold text-dark">5.0</span>
+                                <span class="text-muted" style="font-size:11px;">(200+ Terjual)</span>
+                            </div>
+                        </div>
+                        <div class="stok-info">
+                            <i class="bi bi-layers-half text-muted"></i>
+                            <span>Sisa Stok: <strong class="text-dark">80</strong> pcs</span>
+                        </div>
+                        <div class="d-grid mt-auto">
+                            <button onclick="showPage('detail-produk')" class="btn btn-outline-primary py-2.5">
+                                <i class="bi bi-cart-plus me-1"></i> Detail &amp; Beli
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4 my-5 pt-5">
+            <div class="col-md-4">
+                <div class="usp-box">
+                    <div class="usp-icon-wrapper"><i class="bi bi-truck-flatbed usp-icon"></i></div>
+                    <h5 class="fw-bold text-dark">Gratis Ongkir Instan</h5>
+                    <p class="text-muted small m-0">Pengiriman cepat tanpa biaya tambahan ke seluruh wilayah administrasi Indonesia.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="usp-box">
+                    <div class="usp-icon-wrapper"><i class="bi bi-shield-lock-fill usp-icon"></i></div>
+                    <h5 class="fw-bold text-dark">Transaksi Terenkripsi</h5>
+                    <p class="text-muted small m-0">Sistem keamanan bank tier-1 menjamin privasi finansial data Anda selalu terjaga aman.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="usp-box">
+                    <div class="usp-icon-wrapper"><i class="bi bi-headset usp-icon"></i></div>
+                    <h5 class="fw-bold text-dark">Customer Service 24 Jam</h5>
+                    <p class="text-muted small m-0">Tim support profesional kami siaga mendampingi kendala transaksi belanja Anda kapan saja.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div id="page-detail-produk" class="spa-page">
+    <div class="container mt-5 mb-5">
+        <div class="mb-4">
+            <button onclick="showPage('marketplace')" class="btn btn-light text-muted fw-semibold small border-0 bg-transparent">
+                <i class="bi bi-arrow-left-circle-fill me-1 text-primary fs-6 align-middle"></i> Kembali Jelajahi Toko
+            </button>
+        </div>
+
+        <div class="card main-card p-4 p-md-5 mb-4">
+            <div class="row g-5">
+                <div class="col-lg-5">
+                    <div class="image-showcase shadow-sm">
+                        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=500" class="img-fluid product-img" alt="Product Core Image">
+                    </div>
+                </div>
+
+                <div class="col-lg-7">
+                    <span class="kategori-badge mb-3 d-inline-block">Sepatu &amp; Olahraga</span>
+                    <h1 class="nama-produk mb-2 fs-2">Nike Air Max Speedster Pro Active Crimson Edition</h1>
+                    
+                    <div class="d-flex align-items-center gap-3 mb-4">
+                        <div class="rating-box text-warning">
+                            <i class="bi bi-star-fill"></i>
+                            <span class="fw-bold text-dark fs-6">4.9</span>
+                            <span class="text-muted" style="font-size:13px;">/ 5.0 Rating Efektif</span>
+                        </div>
+                        <div class="text-muted opacity-50">|</div>
+                        <div class="small fw-medium text-secondary">
+                            <i class="bi bi-box-seam me-1"></i> Tersedia <strong class="text-dark">14</strong> unit barang
+                        </div>
+                    </div>
+
+                    <div class="p-3 rounded-4 mb-4" style="background-color: #f8fafc; border: 1px solid #e2e8f0;">
+                        <span class="text-muted small d-block mb-1 fw-medium">Harga Spesial Online</span>
+                        <h2 class="harga-display m-0">Rp 1,850,000</h2>
+                    </div>
+
+                    <h6 class="fw-bold text-dark mb-2">Spesifikasi &amp; Deskripsi Produk</h6>
+                    <div class="deskripsi-box mb-4">
+                        Sepatu lari Nike Air Max Speedster dirancang dengan kenyamanan maksimal untuk performa lari harian Anda. Menggunakan rajutan mesh premium bersirkulasi udara tinggi serta bantalan udara Air Max ikonik di bagian tumit untuk meredam benturan jalanan yang keras secara sempurna.
+                        
+                        Spesifikasi Utama:
+                        - Warna: Crimson Active Red &amp; Stealth Black
+                        - Material Upper: Engineered Knit Breathable Mesh
+                        - Outsole: Sol karet anti slip yang tahan lama di segala medan
+                    </div>
+
+                    <hr class="text-muted opacity-25 my-4">
+
+                    <form onsubmit="event.preventDefault(); showPage('keranjang');">
+                        <div class="row g-3 align-items-end">
+                            <div class="col-sm-4">
+                                <label class="form-label small fw-bold text-secondary">Jumlah Beli</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light text-muted border-end-0"><i class="bi bi-hash"></i></span>
+                                    <input type="number" class="form-control border-start-0 ps-1" value="1" min="1" max="14" required>
+                                </div>
+                            </div>
+                            <div class="col-sm-8">
+                                <button type="submit" class="btn btn-success w-100 py-3">
+                                    <i class="bi bi-cart-plus-fill me-2"></i> Masukkan Ke Keranjang
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="card main-card p-4 p-md-5">
+            <h4 class="fw-bold text-dark mb-4"><i class="bi bi-chat-left-heart-fill text-danger me-2"></i>Ulasan &amp; Penilaian Pembeli</h4>
+            <div class="d-flex flex-column gap-3">
+                <div class="review-card shadow-sm">
+                    <div class="d-flex align-items-center gap-3 mb-2">
+                        <div class="reviewer-avatar">B</div>
+                        <div>
+                            <h6 class="fw-bold text-dark m-0">Budi Santoso</h6>
+                            <small class="text-muted" style="font-size:11px;"><i class="bi bi-calendar3 me-1"></i> Terverifikasi pada Mei 12, 2026</small>
+                        </div>
+                        <div class="ms-auto text-warning fs-6">
+                            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                        </div>
+                    </div>
+                    <p class="m-0 text-secondary small" style="line-height: 1.5; padding-left: 53px;">"Sepatunya luar biasa empuk! Ukuran pas sesuai deskripsi, pengiriman kilat cuma sehari sampai Bandung. Rekomendasi banget blanja disini!"</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div id="page-kurang_qty" class="spa-page"></div>
+<div id="page-keranjang" class="spa-page">
+    <div class="container mt-5 mb-5">
+        <div class="mb-4">
+            <button onclick="showPage('marketplace')" class="btn btn-light text-muted fw-semibold small border-0 bg-transparent">
+                <i class="bi bi-arrow-left-circle-fill me-1 text-primary fs-6 align-middle"></i> Lanjut Belanja
+            </button>
+        </div>
+
+        <div class="mb-4">
+            <h2 class="fw-bold text-dark m-0">Keranjang Belanja Anda</h2>
+            <p class="text-muted small m-0">Periksa daftar barang pilihan Anda sebelum melanjutkan proses pembayaran</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <div class="card main-card shadow-sm">
+                    <div class="table-responsive">
+                        <table class="table align-middle">
+                            <thead>
+                                <tr>
+                                    <th>Produk</th>
+                                    <th width="140">Harga Satuan</th>
+                                    <th width="150" class="text-center">Jumlah (Qty)</th>
+                                    <th width="140">Subtotal</th>
+                                    <th width="80" class="text-center">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="fw-semibold text-dark">Nike Air Max Speedster Pro Active Crimson Edition</td>
+                                    <td class="text-secondary">Rp 1,850,000</td>
+                                    <td class="text-center">
+                                        <div class="d-flex align-items-center justify-content-center gap-1">
+                                            <button class="btn btn-outline-danger btn-qty p-0 d-flex justify-content-center align-items-center" style="width:28px;height:28px;"><i class="bi bi-dash"></i></button>
+                                            <span class="qty-badge mx-1">1</span>
+                                            <button class="btn btn-outline-success btn-qty p-0 d-flex justify-content-center align-items-center" style="width:28px;height:28px;"><i class="bi bi-plus"></i></button>
+                                        </div>
+                                    </td>
+                                    <td class="fw-bold text-dark">Rp 1,850,000</td>
+                                    <td class="text-center">
+                                        <button class="btn btn-light text-danger btn-sm" title="Hapus item"><i class="bi bi-trash3"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold text-dark">Premium Obsidian Black Slim Fit Cotton T-Shirt</td>
+                                    <td class="text-secondary">Rp 225,000</td>
+                                    <td class="text-center">
+                                        <div class="d-flex align-items-center justify-content-center gap-1">
+                                            <button class="btn btn-outline-danger btn-qty p-0 d-flex justify-content-center align-items-center" style="width:28px;height:28px;"><i class="bi bi-dash"></i></button>
+                                            <span class="qty-badge mx-1">2</span>
+                                            <button class="btn btn-outline-success btn-qty p-0 d-flex justify-content-center align-items-center" style="width:28px;height:28px;"><i class="bi bi-plus"></i></button>
+                                        </div>
+                                    </td>
+                                    <td class="fw-bold text-dark">Rp 450,000</td>
+                                    <td class="text-center">
+                                        <button class="btn btn-light text-danger btn-sm" title="Hapus item"><i class="bi bi-trash3"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="card summary-card p-4 shadow-sm bg-white" style="border-radius:20px; border:1px solid #e2e8f0;">
+                    <h5 class="fw-bold text-dark mb-3"><i class="bi bi-receipt me-2 text-primary"></i>Ringkasan Belanja</h5>
+                    <div class="d-flex justify-content-between align-items-center py-2 border-bottom border-dashed">
+                        <span class="text-secondary small">Total Item</span>
+                        <span class="fw-semibold text-dark">2 Jenis Produk</span>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center my-3">
+                        <span class="text-dark fw-bold">Total Harga:</span>
+                        <h4 class="fw-extrabold text-primary m-0" style="font-weight: 800;">Rp 2,300,000</h4>
+                    </div>
+                    <div class="d-grid mt-4">
+                        <button onclick="showPage('checkout')" class="btn btn-success btn-checkout py-3">
+                            Lanjut Ke Checkout <i class="bi bi-arrow-right-short fs-5 align-middle"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div id="page-checkout" class="spa-page">
+    <div class="container mt-5 mb-5">
+        <div class="mb-4">
+            <button onclick="showPage('keranjang')" class="btn btn-light text-muted fw-semibold small border-0 bg-transparent">
+                <i class="bi bi-arrow-left-circle-fill me-1 text-primary fs-6 align-middle"></i> Kembali ke Keranjang
+            </button>
+        </div>
+
+        <div class="mb-4">
+            <h2 class="fw-bold text-dark m-0">Konfirmasi Pemesanan</h2>
+            <p class="text-muted small m-0">Selesaikan pengisian data pengiriman untuk memproses transaksi belanja Anda</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-7">
+                <div class="card main-card p-4 p-md-5 h-100">
+                    <div class="d-flex align-items-center gap-3 mb-4">
+                        <div class="bg-primary text-white d-flex align-items-center justify-content-center rounded-4" style="width: 44px; height: 44px; background: var(--primary-gradient);">
+                            <i class="bi bi-truck fs-5"></i>
+                        </div>
+                        <div>
+                            <h5 class="fw-bold text-dark m-0">Informasi Pengiriman</h5>
+                            <p class="text-muted small m-0">Pastikan alamat yang dimasukkan sudah benar dan lengkap</p>
+                        </div>
+                    </div>
+                    <hr class="text-muted opacity-25 mb-4">
+                    
+                    <form onsubmit="event.preventDefault(); showPage('riwayat-pesanan');">
+                        <div class="mb-4">
+                            <label class="form-label">Alamat Lengkap Penerima</label>
+                            <textarea class="form-control" rows="5" placeholder="Tuliskan nama jalan, nomor rumah, RT/RW, kelurahan, kecamatan, kota/kabupaten, serta kode pos..." required></textarea>
+                        </div>
+                        <div class="d-grid mt-5">
+                            <button type="submit" class="btn btn-success btn-order py-3">
+                                <i class="bi bi-shield-check me-1"></i> Selesaikan &amp; Buat Pesanan
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="card main-card p-4 h-100 d-flex flex-column">
+                    <h5 class="fw-bold text-dark mb-3"><i class="bi bi-receipt me-2 text-primary"></i>Detail Transaksi</h5>
+                    <div class="table-responsive flex-grow-1">
+                        <table class="table align-middle">
+                            <thead>
+                                <tr>
+                                    <th>Item Produk</th>
+                                    <th width="60" class="text-center">Qty</th>
+                                    <th width="120" class="text-end">Subtotal</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="fw-medium text-dark text-truncate" style="max-width: 180px;">Nike Air Max Speedster Pro</td>
+                                    <td class="text-center text-secondary fw-semibold">1x</td>
+                                    <td class="text-end fw-semibold text-dark">Rp 1,850,000</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-medium text-dark text-truncate" style="max-width: 180px;">Premium Obsidian Cotton T-Shirt</td>
+                                    <td class="text-center text-secondary fw-semibold">2x</td>
+                                    <td class="text-end fw-semibold text-dark">Rp 450,000</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="p-3 mt-4" style="background-color: #f8fafc; border-radius: 16px; border: 1px solid #e2e8f0;">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span class="text-secondary small fw-medium">Metode Verifikasi</span>
+                            <span class="badge bg-light text-primary border border-primary-subtle fw-bold" style="font-size: 11px;">Otomatis Instan</span>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mt-2 pt-2 border-top border-dashed">
+                            <span class="text-dark fw-bold">Total Pembayaran:</span>
+                            <h4 class="fw-extrabold text-primary m-0" style="font-weight: 800;">Rp 2,300,000</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div id="page-riwayat-pesanan" class="spa-page">
+    <div class="container mt-5 mb-5">
+        <div class="mb-4">
+            <button onclick="showPage('marketplace')" class="btn btn-light text-muted fw-semibold small border-0 bg-transparent">
+                <i class="bi bi-arrow-left-circle-fill me-1 text-primary fs-6 align-middle"></i> Kembali Belanja
+            </button>
+        </div>
+
+        <div class="mb-4">
+            <h2 class="fw-bold text-dark m-0">Riwayat Pesanan Anda</h2>
+            <p class="text-muted small m-0">Pantau status pengiriman belanjaan Anda secara real-time berkala</p>
+        </div>
+
+        <div class="card main-card shadow-sm">
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead>
+                        <tr>
+                            <th width="140">ID Pesanan</th>
+                            <th>Tanggal Transaksi</th>
+                            <th>Total Pembayaran</th>
+                            <th>Status Pengiriman</th>
+                            <th width="120" class="text-center">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="order-id">#ILHAM-9842</span></td>
+                            <td class="text-secondary fw-medium">15 Mei 2026, 14:20 WIB</td>
+                            <td class="fw-bold text-dark">Rp 2,300,000</td>
+                            <td><span class="badge-status status-diproses"><i class="bi bi-gear-fill"></i> Sedang Diproses</span></td>
+                            <td class="text-center">
+                                <button onclick="showPage('detail-nota')" class="btn btn-outline-primary btn-sm"><i class="bi bi-search me-1"></i> Detail</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="order-id">#ILHAM-8120</span></td>
+                            <td class="text-secondary fw-medium">29 April 2026, 09:11 WIB</td>
+                            <td class="fw-bold text-dark">Rp 750,000</td>
+                            <td><span class="badge-status status-selesai"><i class="bi bi-check-circle-fill"></i> Selesai</span></td>
+                            <td class="text-center">
+                                <button onclick="showPage('detail-nota')" class="btn btn-outline-primary btn-sm"><i class="bi bi-search me-1"></i> Detail</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div id="page-detail-nota" class="spa-page">
+    <div class="container mt-5 mb-5">
+        <div class="mb-4">
+            <button onclick="showPage('riwayat-pesanan')" class="btn btn-light text-muted fw-semibold small border-0 bg-transparent">
+                <i class="bi bi-arrow-left-circle-fill me-1 text-primary fs-6 align-middle"></i> Kembali ke Riwayat Pesanan
+            </button>
+        </div>
+
+        <div class="card main-card p-4 p-md-5">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3 mb-4">
+                <div>
+                    <h2 class="fw-bold text-dark m-0">Detail Transaksi Nota</h2>
+                    <p class="text-muted small m-0">ID Invoice Marketplace: <span class="fw-bold text-secondary">#ILHAM-9842</span></p>
+                </div>
+                <div>
+                    <span class="badge-status status-diproses"><i class="bi bi-gear-fill"></i> Sedang Diproses</span>
+                </div>
+            </div>
+
+            <div class="info-shipping-box shadow-sm mb-5 p-3 bg-light rounded-4 border">
+                <h6 class="fw-bold text-dark mb-2"><i class="bi bi-geo-alt-fill text-danger me-1"></i> Lokasi Tujuan Pengiriman:</h6>
+                <p class="m-0 text-secondary small" style="line-height: 1.6;">
+                    Budi Santoso<br>Jl. Asia Afrika No. 12, Kel. Braga, Kec. Sumur Bandung, Kota Bandung, West Java, 40111
+                </p>
+            </div>
+
+            <h5 class="fw-bold text-dark mb-3"><i class="bi bi-bag-check-fill text-primary me-2"></i>Daftar Item Belanja</h5>
+            <div class="d-flex flex-column mb-5 border-top border-bottom border-light-subtle">
+                <div class="row product-item-row align-items-center g-3 py-3 border-bottom text-dark">
+                    <div class="col-9 col-md-8">
+                        <h6 class="fw-bold m-0 mb-1">Nike Air Max Speedster Pro Active Crimson Edition</h6>
+                        <span class="text-muted small">Jumlah Beli: <strong>1</strong> unit</span>
+                    </div>
+                    <div class="col-3 col-md-4 text-end">
+                        <h5 class="fw-bold text-primary m-0">Rp 1,850,000</h5>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-end">
+                <div class="total-summary-box text-start shadow-sm p-3 bg-light rounded-4 border d-inline-block" style="min-width:300px;">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <span class="text-secondary small fw-medium">Metode Pembayaran</span>
+                        <span class="small fw-bold text-dark">COD (Bayar di Tempat)</span>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mt-3 pt-2 border-top">
+                        <span class="text-dark fw-bold me-4">Total Akhir Tagihan:</span>
+                        <h3 class="fw-extrabold text-dark m-0" style="font-weight: 800;">Rp 2,300,000</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div id="page-admin-dashboard" class="spa-page">
+    <div class="container mt-5 mb-5">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+            <div>
+                <h2 class="fw-bold text-dark m-0">Admin Panel Panel</h2>
+                <p class="text-muted small m-0">Statistik inventori aset dagang Toko Ilham</p>
+            </div>
+            <div class="d-flex gap-2">
+                <button onclick="showPage('admin-logistik')" class="btn btn-dark"><i class="bi bi-receipt me-1"></i> Data Pesanan Admin</button>
+                <button onclick="showPage('admin-tambah-produk')" class="btn btn-primary"><i class="bi bi-plus-circle me-1"></i> Tambah Produk Baru</button>
+            </div>
+        </div>
+
+        <div class="row g-4 mb-5">
+            <div class="col-md-3">
+                <div class="card card-stat stat-produk shadow-sm p-4">
+                    <div class="stat-title">Total Produk</div>
+                    <div class="stat-value">48</div>
+                    <i class="bi bi-box-seam stat-icon"></i>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card card-stat stat-user shadow-sm p-4">
+                    <div class="stat-title">Total User</div>
+                    <div class="stat-value">1,240</div>
+                    <i class="bi bi-people stat-icon"></i>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card card-stat stat-kategori shadow-sm p-4">
+                    <div class="stat-title">Total Kategori</div>
+                    <div class="stat-value">6</div>
+                    <i class="bi bi-tags stat-icon"></i>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card card-stat stat-keranjang shadow-sm p-4">
+                    <div class="stat-title">Item di Keranjang</div>
+                    <div class="stat-value">89</div>
+                    <i class="bi bi-cart-dash stat-icon"></i>
+                </div>
+            </div>
+        </div>
+
+        <h5 class="fw-bold text-dark mb-3"><i class="bi bi-list-stars me-2"></i>Daftar Semua Produk Toko (Katalog Kontrol)</h5>
+        <div class="card main-card shadow-sm">
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead>
+                        <tr>
+                            <th width="100">Foto</th>
+                            <th>Nama Produk</th>
+                            <th>Kategori</th>
+                            <th>Harga Satuan</th>
+                            <th>Sisa Stok</th>
+                            <th width="160" class="text-center">Aksi Manajemen</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=70" width="70" height="70" style="object-fit:cover;" class="rounded border"></td>
+                            <td class="fw-semibold text-dark">Nike Air Max Speedster Pro Active Crimson</td>
+                            <td><span class="badge-kategori">Sepatu &amp; Olahraga</span></td>
+                            <td><span class="harga-style">Rp 1,850,000</span></td>
+                            <td><span class="fw-medium">14 pcs</span></td>
+                            <td class="text-center">
+                                <div class="d-flex gap-1 justify-content-center">
+                                    <button onclick="showPage('admin-edit-produk')" class="btn btn-warning btn-sm text-dark"><i class="bi bi-pencil-square"></i></button>
+                                    <button class="btn btn-danger btn-sm" onclick="alert('Demo Mode: Item tidak dihapus')"><i class="bi bi-trash3"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div id="page-admin-logistik" class="spa-page">
+    <div class="container mt-5 mb-5">
+        <div class="mb-4">
+            <h2 class="fw-bold text-dark m-0">Manajemen Logistik &amp; Status Pesanan</h2>
+            <p class="text-muted small m-0">Pantau aktivitas transaksi dan kelola status pengiriman produk pelanggan</p>
+        </div>
+
+        <div class="card main-card shadow-sm">
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead>
+                        <tr>
+                            <th width="100">ID Pesanan</th>
+                            <th>Nama Pelanggan</th>
+                            <th>Total Pembayaran</th>
+                            <th width="300">Alamat Pengiriman</th>
+                            <th>Status Saat Ini</th>
+                            <th width="180">Aksi Perubahan</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="order-id">#ILHAM-9842</span></td>
+                            <td class="fw-semibold text-dark">Budi Santoso</td>
+                            <td class="fw-bold text-dark">Rp 2,300,000</td>
+                            <td class="text-secondary" style="font-size: 13px;">Jl. Asia Afrika No.12, Kota Bandung</td>
+                            <td><span class="badge-status status-diproses"><i class="bi bi-gear-fill"></i> Diproses</span></td>
+                            <td>
+                                <div class="d-flex flex-column gap-1">
+                                    <select class="form-select form-select-sm">
+                                        <option value="pending">Pending</option>
+                                        <option value="diproses" selected>Diproses</option>
+                                        <option value="dikirim">Dikirim</option>
+                                        <option value="selesai">Selesai</option>
+                                    </select>
+                                    <button class="btn btn-primary btn-sm py-1" onclick="alert('Status Berhasil Diperbarui! (Demo)')" style="font-size: 12px;"><i class="bi bi-arrow-repeat me-1"></i> Perbarui</button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div id="page-admin-edit-produk" class="spa-page">
+    <div class="container mt-5 mb-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-9">
+                <div class="mb-3">
+                    <button onclick="showPage('admin-dashboard')" class="btn btn-light text-muted fw-semibold small border-0 bg-transparent">
+                        <i class="bi bi-arrow-left me-1"></i> Kembali ke Dashboard
+                    </button>
+                </div>
+                <div class="card main-card p-4 p-md-5">
+                    <h3 class="fw-bold text-dark m-0"><i class="bi bi-pencil-square me-2 text-primary"></i>Edit Informasi Produk</h3>
+                    <hr class="my-4">
+                    <form onsubmit="event.preventDefault(); showPage('admin-dashboard');">
+                        <div class="mb-3">
+                            <label class="form-label">Nama Produk</label>
+                            <input type="text" class="form-control" value="Nike Air Max Speedster Pro Active Crimson" required>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Kategori</label>
+                                <select class="form-select">
+                                    <option selected>Sepatu &amp; Olahraga</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Sisa Stok</label>
+                                <input type="number" class="form-control" value="14" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Harga Produk (Rp)</label>
+                            <input type="number" class="form-control" value="1850000" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary px-4 mt-3"><i class="bi bi-check-circle me-1"></i> Simpan Perubahan</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div id="page-admin-tambah-produk" class="spa-page">
+    <div class="container mt-5 mb-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-9">
+                <div class="mb-3">
+                    <button onclick="showPage('admin-dashboard')" class="btn btn-light text-muted fw-semibold small border-0 bg-transparent">
+                        <i class="bi bi-arrow-left-circle-fill me-1 text-primary align-middle"></i> Kembali ke List Produk
+                    </button>
+                </div>
+                <div class="card main-card p-4 p-md-5">
+                    <h3 class="fw-bold text-dark m-0"><i class="bi bi-box-seam-fill me-2 text-primary"></i>Tambah Produk Baru</h3>
+                    <p class="text-muted small">Rilis produk baru ke dalam sistem katalog toko</p>
+                    <hr class="my-4">
+                    <form onsubmit="event.preventDefault(); showPage('admin-dashboard');">
+                        <div class="mb-3">
+                            <label class="form-label">Nama Lengkap Produk</label>
+                            <input type="text" class="form-control" placeholder="Contoh: Kemeja Flanel Slim Fit" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Harga Jual Retail (Rp)</label>
+                            <input type="number" class="form-control" placeholder="Nominal angka saja" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Unggah Foto Utama</label>
+                            <div class="upload-zone"><i class="bi bi-cloud-arrow-up text-primary display-6 mb-2 d-block"></i><input type="file" class="form-control form-control-sm" required></div>
+                        </div>
+                        <button type="submit" class="btn btn-primary px-4 mt-3">Daftarkan Produk Baru</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="py-5 mt-5">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-5 col-md-12">
+                <h5 class="mb-3 text-uppercase text-white">TOKO ILHAM</h5>
+                <p class="text-muted pe-lg-4" style="line-height: 1.7;">Membangun ekosistem belanja online yang terintegrasi, transparan, dan ekonomis. Kami berkomitmen memberikan kualitas pelayanan produk orisinal terbaik di tanah air.</p>
+                <div class="d-flex gap-2 mt-4">
+                    <a href="#" class="social-icon"><i class="bi bi-instagram"></i></a>
+                    <a href="#" class="social-icon"><i class="bi bi-facebook"></i></a>
+                    <a href="#" class="social-icon"><i class="bi bi-tiktok"></i></a>
+                    <a href="#" class="social-icon"><i class="bi bi-twitter-x"></i></a>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3 offset-lg-1 col-md-6">
+                <h5 class="text-white mb-3">Layanan Korporasi</h5>
+                <ul class="list-unstyled d-flex flex-column gap-2">
+                    <li><a href="#">Pusat Bantuan Konsumen</a></li>
+                    <li><a href="#">Aturan Penggunaan Layanan</a></li>
+                    <li><a href="#">Kebijakan Pelacakan Data</a></li>
+                    <li><a href="#">Klaim Pengembalian Dana</a></li>
+                </ul>
+            </div>
+            <div class="col-6 col-lg-3 col-md-6">
+                <h5 class="text-white mb-3">Gerbang Pembayaran</h5>
+                <p class="text-muted small mb-3">Mendukung otomatisasi verifikasi transaksi instan:</p>
+                <div class="d-flex flex-wrap gap-3 text-muted fs-3">
+                    <i class="bi bi-credit-card" title="Kartu Kredit"></i>
+                    <i class="bi bi-wallet" title="E-Wallet"></i>
+                    <i class="bi bi-qr-code-scan" title="QRIS"></i>
+                    <i class="bi bi-bank" title="Virtual Account"></i>
+                </div>
+            </div>
+        </div>
+        <hr class="my-4" style="border-color: rgba(255,255,255,0.07);">
+        <div class="text-center text-muted small">
+            &copy; 2026 Toko Ilham Marketplace Ecosystem. GitHub Static Preview Mode.
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    function showPage(pageId) {
+        // Hide all templates blocks
+        const pages = document.querySelectorAll('.spa-page');
+        pages.forEach(page => {
+            page.classList.remove('active-page');
+        });
+
+        // Show specified structural target selector
+        const activeTarget = document.getElementById('page-' + pageId);
+        if (activeTarget) {
+            activeTarget.classList.add('active-page');
+            // Smoothly auto-scroll to window top axis view
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    }
+</script>
+</body>
+</html>
